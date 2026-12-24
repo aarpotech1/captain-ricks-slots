@@ -99,3 +99,10 @@ through the house update-package system in this folder.
 Captain Rick's Slots, by AARPOTECH
 
 A free cookie rides in every package from this house — the Captain's gift, an open invitation. It is offered, never forced: ACCEPT ALL COOKIES takes it, REJECT ALL COOKIES leaves it. See COOKIE-CONSENT.txt.
+
+
+----------------------------------------------------------------
+FINE PRINT
+----------------------------------------------------------------
+Everything we sell is a program that we package.
+FCC COMPLIANT: This game carries no radio transmission of any kind -- it plays entirely on your own machine.
