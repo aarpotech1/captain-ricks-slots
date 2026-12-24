@@ -1,0 +1,50 @@
+CAPTAIN RICK'S SLOTS — DRIVERS
+What she runs on, named plain. She is an HTML5 game: every
+driver below is a platform standard held BY LINK in the
+visitor's own browser — nothing downloads, nothing installs,
+and nothing aboard her can go stale, because she carries no
+driver code of her own. Checked against the fleet Driver Link
+Library, Dec 23, 2026.
+
+MOUSE-01 — W3C Pointer Events / mouse (the controller road)
+  The mouse is a CONTROLLER, accepted the standard way — she
+  builds nothing mouse-specific in. Every button answers a
+  mouse click. Standard: https://www.w3.org/TR/pointerevents/
+
+TOUCH-01 — W3C Pointer Events / touch screen (the tablet road)
+  Every button is a big touch target (56px and up; SPIN stands
+  76px), touch-action set so taps land clean, and every control
+  answers the tap sequence exactly as it answers the mouse.
+  Tablet play is a first-class road: portrait or landscape,
+  full-screen button aboard. Standard: same Pointer Events road.
+
+VID-01 — the browser's own rendering (HTML5 / CSS / SVG)
+  Her reels, gems, star, and drawn crew are HTML, CSS, and
+  inline SVG — the platform draws them; no graphics driver,
+  no plug-in, no download.
+
+ANIM-01 — Web Animations (the tumbler road)
+  The spin tumble and the reel-stop settle ride the platform's
+  animation machinery, the same road the MIT base game spins
+  on. If a platform lacks it, her reels still stop and pay —
+  the judging never depends on the animation.
+  Standard: https://www.w3.org/TR/web-animations/
+
+SOUND-01 — Web Audio (the sound road)
+  Every sound — clicks, the whir, reel stops, chimes, the
+  jackpot fanfare — is synthesized live by the platform's Web
+  Audio. No sound files aboard, nothing to download. The first
+  tap anywhere wakes the audio road; the SOUND switch governs
+  it after that. Standard: https://www.w3.org/TR/webaudio/
+
+STORE-01 — Web Storage (her memory, on your machine only)
+  Her credits and the jackpot meter persist in the browser's
+  own local storage, on the player's machine, nowhere else.
+  Nothing is sent anywhere; she has no account, no server,
+  no network road at all in play.
+  Standard: https://html.spec.whatwg.org/multipage/webstorage.html
+
+ANTENNA / OPTICAL / SMELL — not applicable. She is a game
+panel; she senses nothing, claims nothing, and needs no
+dongle. The mouse is her only controller, touch her only
+other road, and both are platform standards above.

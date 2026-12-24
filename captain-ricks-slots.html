@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Captain Rick's Slots — by AARPOTECH</title>
+<style>
+  :root{
+    --navy:#0a1633; --navy2:#101f47; --gold:#d4af37; --gold2:#f3d27a;
+    --ink:#f5efdc; --red:#e23b3b; --green:#37c978; --blue:#3f7fe0;
+    --cell:min(17vw, 110px);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;background:#050b1d;color:var(--ink);
+    font-family:Georgia,'Times New Roman',serif; touch-action:manipulation;}
+  #app{max-width:980px;margin:0 auto;padding:10px 10px 26px;}
+  header{display:flex;gap:14px;align-items:center;background:linear-gradient(180deg,var(--navy2),var(--navy));
+    border:2px solid var(--gold);border-radius:14px;padding:10px 14px;}
+  header img.face{width:76px;height:76px;object-fit:cover;border-radius:10px;border:2px solid var(--gold);}
+  header h1{margin:0;font-size:clamp(22px,5.4vw,38px);letter-spacing:1px;color:var(--gold2);
+    text-shadow:0 2px 0 #000;}
+  header .sub{font-size:clamp(12px,2.8vw,16px);color:var(--ink);opacity:.92;}
+  .freeplay{margin-top:4px;display:inline-block;background:var(--gold);color:#231a00;font-weight:bold;
+    padding:2px 10px;border-radius:20px;font-size:clamp(12px,2.8vw,15px);letter-spacing:.4px;}
+  #jackpotBox{margin-top:12px;background:radial-gradient(ellipse at center,#1b2c5e 0%,var(--navy) 70%);
+    border:3px solid var(--gold);border-radius:14px;text-align:center;padding:8px 6px 12px;
+    box-shadow:0 0 24px rgba(212,175,55,.35) inset;}
+  #jackpotBox .jp-label{font-size:clamp(14px,3.4vw,20px);letter-spacing:3px;color:var(--gold2);}
+  #jackpot{font-size:clamp(38px,10vw,64px);font-weight:bold;color:var(--gold);
+    text-shadow:0 0 18px rgba(212,175,55,.65);line-height:1.05;font-variant-numeric:tabular-nums;}
+  #jackpotBox .jp-sub{font-size:clamp(11px,2.6vw,14px);opacity:.9;}
+  #machine{margin-top:12px;background:linear-gradient(180deg,var(--navy2),var(--navy));
+    border:2px solid var(--gold);border-radius:14px;padding:12px;}
+  #reels{display:flex;gap:6px;justify-content:center;}
+  .reel{flex:1 1 0;max-width:150px;background:#f7f2df;border-radius:10px;overflow:hidden;
+    border:2px solid #8a6d1f;position:relative;}
+  .strip{display:flex;flex-direction:column;}
+  .strip.spinning{animation:tumble .12s linear infinite;}
+  @keyframes tumble{0%{transform:translateY(-6%);}50%{transform:translateY(4%);}100%{transform:translateY(-6%);}}
+  .cell{height:var(--cell);display:flex;flex-direction:column;align-items:center;justify-content:center;
+    border-bottom:1px solid #d8cf9f;padding:2px;}
+  .cell:last-child{border-bottom:none;}
+  .cell img.sym{width:82%;height:74%;object-fit:cover;border-radius:8px;}
+  .cell.captain img.sym{border:3px solid var(--gold);outline:2px solid var(--navy);outline-offset:-5px;}
+  .cell svg{width:62%;height:66%;}
+  .cell .lab{font-size:clamp(9px,2.2vw,13px);font-weight:bold;color:#20305e;letter-spacing:.4px;
+    font-family:Verdana,sans-serif;text-align:center;line-height:1;}
+  .cell.win{background:#ffe98a;box-shadow:0 0 0 3px var(--gold) inset;}
+  #paylineTag{text-align:center;font-size:13px;opacity:.85;margin-top:6px;font-family:Verdana,sans-serif;}
+  #meters{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;}
+  .meter{flex:1 1 30%;background:#050b1d;border:2px solid var(--gold);border-radius:10px;
+    text-align:center;padding:6px 4px;min-width:100px;}
+  .meter .m-lab{font-size:12px;letter-spacing:2px;color:var(--gold2);font-family:Verdana,sans-serif;}
+  .meter .m-val{font-size:clamp(22px,6vw,34px);font-weight:bold;font-variant-numeric:tabular-nums;}
+  #message{min-height:30px;text-align:center;font-size:clamp(15px,3.8vw,21px);color:var(--gold2);margin-top:8px;}
+  #controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;justify-content:center;}
+  button{font-family:Verdana,sans-serif;font-weight:bold;border-radius:12px;border:2px solid var(--gold);
+    background:linear-gradient(180deg,#22377a,#13224f);color:var(--ink);cursor:pointer;
+    min-height:56px;padding:10px 14px;font-size:clamp(14px,3.4vw,17px);touch-action:manipulation;}
+  button:active{transform:translateY(2px);}
+  button:disabled{opacity:.45;cursor:default;transform:none;}
+  button.on{background:linear-gradient(180deg,#f3d27a,#d4af37);color:#231a00;}
+  #spinBtn{flex:1 1 100%;min-height:76px;font-size:clamp(24px,6.5vw,34px);letter-spacing:2px;
+    background:linear-gradient(180deg,#f3d27a,#c9962a);color:#231a00;border-color:#fff2b0;
+    box-shadow:0 4px 0 #7a5c10;}
+  .row2{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%;}
+  .row2 button{flex:1 1 30%;}
+  .overlay{position:fixed;inset:0;background:rgba(3,6,16,.82);display:none;z-index:40;
+    align-items:flex-start;justify-content:center;overflow:auto;padding:16px 10px;}
+  .overlay.open{display:flex;}
+  .win-box{background:linear-gradient(180deg,var(--navy2),var(--navy));border:3px solid var(--gold);
+    border-radius:14px;max-width:640px;width:100%;padding:16px 18px 20px;}
+  .win-box h2{margin:2px 0 10px;color:var(--gold2);letter-spacing:1px;font-size:clamp(20px,5vw,28px);}
+  .win-box table{width:100%;border-collapse:collapse;font-family:Verdana,sans-serif;font-size:clamp(12px,3vw,15px);}
+  .win-box th,.win-box td{border-bottom:1px solid #3a4a7d;padding:5px 6px;text-align:right;}
+  .win-box th:first-child,.win-box td:first-child{text-align:left;}
+  .win-box p{font-size:clamp(13px,3.2vw,16px);line-height:1.45;}
+  .win-box .closeRow{text-align:center;margin-top:14px;}
+  .consoles{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap;}
+  .consoles button{flex:1 1 28%;min-height:110px;font-size:clamp(16px,4vw,21px);}
+  #jackpotOverlay .win-box{text-align:center;}
+  #jackpotOverlay img.figure{width:170px;border:3px solid var(--gold);border-radius:12px;}
+  #jackpotWinAmt{font-size:clamp(34px,9vw,54px);color:var(--gold);font-weight:bold;}
+  .aboutFig{width:130px;border:3px solid var(--gold);border-radius:12px;float:right;margin:0 0 8px 12px;}
+  footer{margin-top:14px;text-align:center;font-size:13px;opacity:.85;font-family:Verdana,sans-serif;}
+  @media (orientation:landscape) and (max-height:560px){ :root{--cell:min(15vh,110px);} }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <img class="face" src="captain-rick-pointing-small.jpg" alt="Captain Rick">
+    <div>
+      <h1>CAPTAIN RICK'S SLOTS</h1>
+      <div class="sub">Five tumblers across &middot; the SS Doober road &middot; by AARPOTECH</div>
+      <span class="freeplay">FREE PLAY &mdash; CREDITS ONLY, NO CASH</span>
+    </div>
+  </header>
+
+  <div id="jackpotBox">
+    <div class="jp-label">&#9733; CAPTAIN'S JACKPOT &#9733;</div>
+    <div id="jackpot">1,000</div>
+    <div class="jp-sub">Five Captains across a line take the whole meter. Every spin feeds her.</div>
+  </div>
+
+  <div id="machine">
+    <div id="reels"></div>
+    <div id="paylineTag">5 LINES &middot; WINS PAY LEFT TO RIGHT &middot; 3+ SHIPS ANYWHERE OPEN THE ROAD TO THE JACKPOT</div>
+    <div id="meters">
+      <div class="meter"><div class="m-lab">CREDITS</div><div class="m-val" id="credits">1,000</div></div>
+      <div class="meter"><div class="m-lab">BET</div><div class="m-val" id="bet">5</div></div>
+      <div class="meter"><div class="m-lab">WIN</div><div class="m-val" id="win">0</div></div>
+    </div>
+    <div id="message">Welcome aboard, Captain. Press SPIN.</div>
+    <div id="controls">
+      <button id="spinBtn" type="button">&#9654; SPIN</button>
+      <div class="row2">
+        <button id="betDown" type="button">BET &minus;</button>
+        <button id="betUp" type="button">BET +</button>
+        <button id="maxBet" type="button">MAX BET</button>
+      </div>
+      <div class="row2">
+        <button id="autoBtn" type="button">AUTO: OFF</button>
+        <button id="addBtn" type="button">ADD 1,000 CREDITS</button>
+        <button id="soundBtn" type="button" class="on">SOUND: ON</button>
+      </div>
+      <div class="row2">
+        <button id="paytableBtn" type="button">PAYTABLE</button>
+        <button id="aboutBtn" type="button">ABOUT</button>
+        <button id="fullBtn" type="button">FULL SCREEN</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>Captain Rick's Slots, by AARPOTECH &middot; a game of credits &mdash; no cash, no prizes, just play.</footer>
+</div>
+
+<!-- PAYTABLE WINDOW -->
+<div class="overlay" id="paytableOverlay">
+  <div class="win-box">
+    <h2>PAYTABLE</h2>
+    <p>Per one credit of line bet. Five lines always on; your bet covers all five.
+       Wins pay left to right on a line, longest run only.</p>
+    <table id="payTable"></table>
+    <p><b>THE CAPTAIN</b> tops the table: three across pay 250, four pay 1,000, and
+       <b>five Captains across a line take the whole JACKPOT METER</b>.</p>
+    <p><b>THE SHIP (SS DOOBER)</b> is the one that wins: her line is the biggest number
+       under the jackpot, and <b>3 or more ships anywhere</b> in the window pay a scatter
+       (3 ships: 3&times; your bet &middot; 4: 10&times; &middot; 5+: 50&times;) and open the
+       <b>ROAD TO THE JACKPOT</b> bonus game &mdash; pick one of three bridge consoles for
+       2&times;, 5&times;, or 12&times; your bet.</p>
+    <p>The jackpot meter starts at 1,000 credits and grows by 2% of every bet until a
+       Captain takes her home.</p>
+    <div class="closeRow"><button type="button" data-close="paytableOverlay">CLOSE</button></div>
+  </div>
+</div>
+
+<!-- ABOUT WINDOW -->
+<div class="overlay" id="aboutOverlay">
+  <div class="win-box">
+    <h2>ABOUT THIS MACHINE</h2>
+    <img class="aboutFig" src="captain-rick-figure-small.jpg" alt="Captain Rick, 12-inch figure">
+    <p><b>Captain Rick's Slots</b>, by <b>AARPOTECH</b> &mdash; an HTML5 game. She plays
+       right here in the panel: no install needed to play, on phone, tablet, or computer,
+       portrait or landscape.</p>
+    <p>The colors are the Captain's law: <b>red</b> is for the people of his ship, the crew;
+       <b>blue</b> is the ship's other division alongside them; and the <b>Captain</b> stands
+       in <b>navy blue and gold</b> &mdash; his portrait framed in navy and gold, the machine
+       dressed the same. The ship is the one that wins.</p>
+    <p>Her face and her gold Captain are the Captain's own pictures: the pointing portrait
+       and the transporter-gold portrait, from his picture library. The ship on the reels is
+       his starship over Earth, and the figure standing here is his 12-inch Captain Rick
+       figure in navy and gold.</p>
+    <p>She is built in the form of the MIT-licensed html5-slot-machine game by Johannes
+       Kronm&uuml;ller (GitHub: johakr/html5-slot-machine) &mdash; five tumblers across,
+       three rows up, spinning on the Web Animations road. Her game math is measured, not
+       promised: the house simulation played 2,000,000 spins of this exact machine and the
+       numbers stand in her papers.</p>
+    <p><b>Price: $0.99</b> &mdash; sold worldwide; the store road reaches the world.
+       The game herself is <b>credits only in every country</b>: no cash play anywhere,
+       no prizes, just play. Updates are free.</p>
+    <p>Free play &mdash; credits only, no cash.</p>
+    <div class="closeRow"><button type="button" data-close="aboutOverlay">CLOSE</button></div>
+  </div>
+</div>
+
+<!-- BONUS WINDOW: ROAD TO THE JACKPOT -->
+<div class="overlay" id="bonusOverlay">
+  <div class="win-box" style="text-align:center;">
+    <h2>&#9875; ROAD TO THE JACKPOT &#9875;</h2>
+    <p>The ships have opened the road. Pick one bridge console, Captain &mdash;
+       behind one stands 12&times; your bet, behind one 5&times;, behind one 2&times;.</p>
+    <div class="consoles">
+      <button type="button" class="consoleBtn" data-console="0">CONSOLE<br>ONE</button>
+      <button type="button" class="consoleBtn" data-console="1">CONSOLE<br>TWO</button>
+      <button type="button" class="consoleBtn" data-console="2">CONSOLE<br>THREE</button>
+    </div>
+    <p id="bonusResult" style="min-height:28px;font-weight:bold;color:var(--gold2);"></p>
+    <div class="closeRow"><button type="button" id="bonusClose" disabled>CLOSE</button></div>
+  </div>
+</div>
+
+<!-- JACKPOT WINDOW -->
+<div class="overlay" id="jackpotOverlay">
+  <div class="win-box">
+    <h2>&#9733; CAPTAIN'S JACKPOT &#9733;</h2>
+    <img class="figure" src="captain-rick-figure-small.jpg" alt="Captain Rick, 12-inch figure">
+    <p>Five Captains across the line. The meter is yours, Captain.</p>
+    <div id="jackpotWinAmt">0</div>
+    <p>credits &mdash; free play, and worth every spin.</p>
+    <div class="closeRow"><button type="button" data-close="jackpotOverlay">COLLECT</button></div>
+  </div>
+</div>
+
+<script src="slots-core.js"></script>
+<script>
+(function(){
+"use strict";
+var Core = window.SlotsCore;
+
+/* ---------- drawn symbols (panel form, labeled) ---------- */
+function svgFor(id){
+  switch(id){
+    case "RED":   return '<svg viewBox="0 0 100 100"><polygon points="50,6 90,38 50,96 10,38" fill="#e23b3b" stroke="#7d1414" stroke-width="4"/><polygon points="50,6 90,38 10,38" fill="#ff7b6b"/></svg>';
+    case "GREEN": return '<svg viewBox="0 0 100 100"><polygon points="50,6 90,38 50,96 10,38" fill="#37c978" stroke="#146636" stroke-width="4"/><polygon points="50,6 90,38 10,38" fill="#7fe6a8"/></svg>';
+    case "BLUE":  return '<svg viewBox="0 0 100 100"><polygon points="50,6 90,38 50,96 10,38" fill="#3f7fe0" stroke="#173f7d" stroke-width="4"/><polygon points="50,6 90,38 10,38" fill="#84b4ff"/></svg>';
+    case "STAR":  return '<svg viewBox="0 0 100 100"><polygon points="50,4 62,36 96,36 68,57 79,92 50,70 21,92 32,57 4,36 38,36" fill="#d4af37" stroke="#7a5c10" stroke-width="4"/></svg>';
+    case "DEISEL": return '<svg viewBox="0 0 100 100"><g fill="#8a5a2b"><ellipse cx="50" cy="66" rx="20" ry="16"/><circle cx="28" cy="44" r="9"/><circle cx="44" cy="34" r="9"/><circle cx="60" cy="34" r="9"/><circle cx="74" cy="46" r="9"/></g></svg>';
+    case "LANE":   return '<svg viewBox="0 0 100 100"><g fill="#4a4a55"><polygon points="26,38 34,14 48,30"/><polygon points="74,38 66,14 52,30"/><circle cx="50" cy="56" r="28"/></g><g fill="#f3d27a"><circle cx="40" cy="52" r="4"/><circle cx="60" cy="52" r="4"/></g></svg>';
+    case "TRICORDER": return '<svg viewBox="0 0 100 100"><rect x="28" y="8" width="44" height="84" rx="8" fill="#22242c" stroke="#d4af37" stroke-width="3"/><rect x="35" y="16" width="30" height="24" fill="#7fd4ff"/><g fill="#d4af37"><circle cx="41" cy="54" r="4"/><circle cx="53" cy="54" r="4"/><circle cx="65" cy="54" r="4"/><circle cx="41" cy="70" r="4"/><circle cx="53" cy="70" r="4"/><circle cx="65" cy="70" r="4"/></g></svg>';
+  }
+  return "";
+}
+function cellHTML(id){
+  var meta = Core.SYMBOLS[id];
+  if(id === "CAPTAIN") return '<img class="sym" src="captain-gold-symbol.jpg" alt="The Captain"><div class="lab">CAPTAIN</div>';
+  if(id === "SHIP")    return '<img class="sym" src="ss-doober-symbol.jpg" alt="SS Doober"><div class="lab">SS DOOBER</div>';
+  return svgFor(id) + '<div class="lab">' + meta.label + '</div>';
+}
+
+/* ---------- sound (Web Audio; first tap wakes her) ---------- */
+var audioCtx = null, soundOn = true;
+function wakeAudio(){
+  if(!soundOn) return;
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if(audioCtx.state === "suspended") audioCtx.resume();
+  }catch(e){ audioCtx = null; }
+}
+function tone(freq, t0, dur, type, gain){
+  if(!audioCtx || !soundOn) return;
+  var t = audioCtx.currentTime + t0;
+  var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.type = type || "square"; o.frequency.setValueAtTime(freq, t);
+  g.gain.setValueAtTime(gain || 0.05, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(audioCtx.destination);
+  o.start(t); o.stop(t + dur + 0.02);
+}
+var sfx = {
+  click:  function(){ tone(660, 0, 0.06, "square", 0.04); },
+  stop:   function(){ tone(220, 0, 0.07, "square", 0.06); tone(140, 0.01, 0.06, "triangle", 0.05); },
+  whir:   function(){ for(var i=0;i<5;i++) tone(180 + i*30, i*0.07, 0.05, "sawtooth", 0.02); },
+  chime:  function(){ [523,659,784].forEach(function(f,i){ tone(f, i*0.09, 0.18, "triangle", 0.06); }); },
+  big:    function(){ [523,659,784,1047].forEach(function(f,i){ tone(f, i*0.1, 0.24, "triangle", 0.07); }); },
+  fanfare:function(){ [392,523,659,784,1047,1319].forEach(function(f,i){ tone(f, i*0.13, 0.34, "square", 0.06); }); },
+  sting:  function(){ [330,415,494,659].forEach(function(f,i){ tone(f, i*0.08, 0.2, "triangle", 0.06); }); }
+};
+document.addEventListener("pointerdown", wakeAudio, false);
+
+/* ---------- state ---------- */
+var store = {
+  get: function(k, d){ try{ var v = localStorage.getItem("crs-" + k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set: function(k, v){ try{ localStorage.setItem("crs-" + k, JSON.stringify(v)); }catch(e){} }
+};
+var credits = store.get("credits", 1000);
+var meter   = store.get("meter", Core.JACKPOT_SEED);
+var betIdx  = 0, spinning = false, auto = false, bonusOpen = false;
+var lastBonusBet = 0, bonusPrizesDealt = [];
+
+/* ---------- build the reels ---------- */
+var reelsEl = document.getElementById("reels");
+var reelStrips = [];
+var opening = [["RED","STAR","BLUE"],["GREEN","CAPTAIN","RED"],["BLUE","SHIP","GREEN"],["STAR","RED","TRICORDER"],["GREEN","BLUE","LANE"]];
+for(var r = 0; r < 5; r++){
+  var reel = document.createElement("div"); reel.className = "reel";
+  var strip = document.createElement("div"); strip.className = "strip";
+  for(var row = 0; row < 3; row++){
+    var c = document.createElement("div");
+    c.className = "cell" + (opening[r][row] === "CAPTAIN" ? " captain" : "");
+    c.setAttribute("data-sym", opening[r][row]);
+    c.innerHTML = cellHTML(opening[r][row]);
+    strip.appendChild(c);
+  }
+  reel.appendChild(strip); reelsEl.appendChild(reel); reelStrips.push(strip);
+}
+function setReel(reelIdx, syms){
+  var strip = reelStrips[reelIdx];
+  for(var i = 0; i < 3; i++){
+    var cell = strip.children[i];
+    cell.className = "cell" + (syms[i] === "CAPTAIN" ? " captain" : "");
+    cell.setAttribute("data-sym", syms[i]);
+    cell.innerHTML = cellHTML(syms[i]);
+  }
+}
+function clearWinMarks(){
+  document.querySelectorAll(".cell.win").forEach(function(c){ c.classList.remove("win"); });
+}
+function markLine(lineIdx, count){
+  var line = Core.LINES[lineIdx];
+  for(var r = 0; r < count; r++) reelStrips[r].children[line[r]].classList.add("win");
+}
+
+/* ---------- displays ---------- */
+var el = function(id){ return document.getElementById(id); };
+function fmt(n){ return Math.floor(n).toLocaleString("en-US"); }
+function showState(winAmt){
+  el("credits").textContent = fmt(credits);
+  el("bet").textContent = Core.BET_LEVELS[betIdx];
+  el("win").textContent = fmt(winAmt || 0);
+  el("jackpot").textContent = fmt(meter);
+}
+function say(msg){ el("message").textContent = msg; }
+
+/* ---------- the paytable window (built from the core, so it can't drift) ---------- */
+(function buildPaytable(){
+  var rows = '<tr><th>SYMBOL</th><th>3 ACROSS</th><th>4 ACROSS</th><th>5 ACROSS</th></tr>';
+  var order = ["CAPTAIN","SHIP","DEISEL","LANE","TRICORDER","STAR","RED","GREEN","BLUE"];
+  order.forEach(function(id){
+    var p = Core.PAYTABLE[id];
+    rows += "<tr><td>" + Core.SYMBOLS[id].name + "</td><td>" + p[3] + "</td><td>" + p[4] + "</td><td>" +
+      (p[5] === "JACKPOT" ? "JACKPOT" : p[5]) + "</td></tr>";
+  });
+  el("payTable").innerHTML = rows;
+})();
+
+/* ---------- spinning ---------- */
+function setControlsEnabled(on){
+  ["spinBtn","betDown","betUp","maxBet","addBtn"].forEach(function(id){ el(id).disabled = !on; });
+}
+function spin(){
+  if(spinning || bonusOpen) return;
+  var bet = Core.BET_LEVELS[betIdx];
+  if(credits < bet){
+    say("Not enough credits for that bet, Captain — ADD 1,000 CREDITS is free, she's a free-play machine.");
+    auto = false; el("autoBtn").textContent = "AUTO: OFF"; el("autoBtn").classList.remove("on");
+    return;
+  }
+  spinning = true; setControlsEnabled(false);
+  credits -= bet;
+  clearWinMarks(); showState(0);
+  say("Spinning…");
+  sfx.whir();
+  var stops = Core.spinStops(Math.random);
+  var grid = Core.windowFromStops(stops);
+  reelStrips.forEach(function(s){ s.classList.add("spinning"); });
+  var stopped = 0;
+  reelStrips.forEach(function(strip, idx){
+    setTimeout(function(){
+      strip.classList.remove("spinning");
+      setReel(idx, grid[idx]);
+      sfx.stop();
+      stopped++;
+      if(stopped === 5) finishSpin(grid, bet);
+    }, 450 + idx * 260);
+  });
+}
+function finishSpin(grid, bet){
+  var res = Core.evaluate(grid, bet, meter);
+  meter = res.meterAfter;
+  var won = res.totalWin;
+  credits += won;
+  showState(won);
+  res.lineWins.forEach(function(w){ markLine(w.line - 1, w.count); });
+  if(res.jackpotHit){
+    store.set("credits", credits); store.set("meter", meter);
+    el("jackpotWinAmt").textContent = fmt(res.jackpotAmount);
+    openOverlay("jackpotOverlay");
+    sfx.fanfare();
+    say("JACKPOT! Five Captains across — " + fmt(res.jackpotAmount) + " credits!");
+    spinning = false; setControlsEnabled(true);
+    return;
+  }
+  if(won > 0){
+    if(won >= bet * 20) sfx.big(); else sfx.chime();
+    var parts = [];
+    res.lineWins.forEach(function(w){ parts.push(Core.SYMBOLS[w.symbol].name + " x" + w.count + " on line " + w.line + " — " + fmt(w.amount)); });
+    if(res.scatterPay > 0) parts.push(res.shipCount + " ships scatter — " + fmt(res.scatterPay));
+    say("WIN " + fmt(won) + " credits! " + parts.join(" · "));
+  } else {
+    say("No line this spin. The jackpot grows — " + fmt(meter) + " and climbing.");
+  }
+  store.set("credits", credits); store.set("meter", meter);
+  spinning = false; setControlsEnabled(true);
+  if(res.bonusTriggered){
+    lastBonusBet = bet;
+    openBonus();
+  } else if(auto){
+    setTimeout(function(){ if(auto) spin(); }, 700);
+  }
+}
+
+/* ---------- the bonus game: Road to the Jackpot ---------- */
+function openBonus(){
+  bonusOpen = true;
+  sfx.sting();
+  bonusPrizesDealt = Core.BONUS_PRIZES.slice();
+  for(var i = bonusPrizesDealt.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = bonusPrizesDealt[i]; bonusPrizesDealt[i] = bonusPrizesDealt[j]; bonusPrizesDealt[j] = t;
+  }
+  el("bonusResult").textContent = "";
+  el("bonusClose").disabled = true;
+  document.querySelectorAll(".consoleBtn").forEach(function(b){ b.disabled = false; });
+  openOverlay("bonusOverlay");
+  say("The ships opened the ROAD TO THE JACKPOT — pick a console, Captain.");
+}
+document.querySelectorAll(".consoleBtn").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    if(!bonusOpen) return;
+    var idx = parseInt(btn.getAttribute("data-console"), 10);
+    var prize = bonusPrizesDealt[idx] * lastBonusBet;
+    credits += prize;
+    store.set("credits", credits);
+    el("bonusResult").textContent = "This console held " + bonusPrizesDealt[idx] + "× your bet — " + fmt(prize) + " credits!";
+    showState(prize);
+    sfx.big();
+    document.querySelectorAll(".consoleBtn").forEach(function(b){ b.disabled = true; });
+    el("bonusClose").disabled = false;
+    say("Bonus won: " + fmt(prize) + " credits on the Road to the Jackpot.");
+  });
+});
+el("bonusClose").addEventListener("click", function(){
+  closeOverlay("bonusOverlay");
+  bonusOpen = false;
+  sfx.click();
+  if(auto) setTimeout(function(){ if(auto && !spinning) spin(); }, 500);
+});
+
+/* ---------- overlays ---------- */
+function openOverlay(id){ el(id).classList.add("open"); }
+function closeOverlay(id){ el(id).classList.remove("open"); }
+document.querySelectorAll("[data-close]").forEach(function(btn){
+  btn.addEventListener("click", function(){ closeOverlay(btn.getAttribute("data-close")); sfx.click(); });
+});
+
+/* ---------- controls ---------- */
+el("spinBtn").addEventListener("click", function(){ wakeAudio(); spin(); });
+el("betDown").addEventListener("click", function(){ if(betIdx > 0) betIdx--; sfx.click(); showState(0); say("Bet: " + Core.BET_LEVELS[betIdx] + " credits — all five lines."); });
+el("betUp").addEventListener("click", function(){ if(betIdx < Core.BET_LEVELS.length - 1) betIdx++; sfx.click(); showState(0); say("Bet: " + Core.BET_LEVELS[betIdx] + " credits — all five lines."); });
+el("maxBet").addEventListener("click", function(){ betIdx = Core.BET_LEVELS.length - 1; sfx.click(); showState(0); say("Max bet: 50 credits. The jackpot thanks you, Captain."); });
+el("addBtn").addEventListener("click", function(){ credits += 1000; store.set("credits", credits); sfx.chime(); showState(0); say("1,000 credits aboard. Free play — credits only, no cash."); });
+el("autoBtn").addEventListener("click", function(){
+  auto = !auto;
+  this.textContent = auto ? "AUTO: ON" : "AUTO: OFF";
+  this.classList.toggle("on", auto);
+  sfx.click();
+  if(auto && !spinning) spin();
+});
+el("soundBtn").addEventListener("click", function(){
+  soundOn = !soundOn;
+  this.textContent = soundOn ? "SOUND: ON" : "SOUND: OFF";
+  this.classList.toggle("on", soundOn);
+  if(soundOn){ wakeAudio(); sfx.click(); }
+});
+el("paytableBtn").addEventListener("click", function(){ openOverlay("paytableOverlay"); sfx.click(); });
+el("aboutBtn").addEventListener("click", function(){ openOverlay("aboutOverlay"); sfx.click(); });
+el("fullBtn").addEventListener("click", function(){
+  sfx.click();
+  try{
+    var root = document.documentElement;
+    if(document.fullscreenElement) document.exitFullscreen();
+    else if(root.requestFullscreen) root.requestFullscreen();
+  }catch(e){}
+});
+
+showState(0);
+})();
+</script>
+</body>
+</html>
