@@ -1,0 +1,126 @@
+THE CAPTAIN'S COMPILED NOTES — CAPTAIN RICK'S SLOTS
+====================================================================
+Compiled and edited under the Captain's Notes Law (December 23,
+2026): "All my notes will be compiled and edited and accordingly
+distributed through each file." The Captain's own notes for this
+build, gathered from the loose note papers in this folder into
+one record, distributed with the build's papers. Each note stands
+under its own name below; the originals remain in the folder as
+the working papers. Credits and thanks for this build stand in
+the README's credits.
+
+Compiled from:
+  - BUILD-NOTES.txt
+====================================================================
+
+
+
+--------------------------------------------------------------------
+SOURCE NOTE: BUILD-NOTES.txt
+--------------------------------------------------------------------
+
+CAPTAIN RICK'S SLOTS — BUILD NOTES
+Built Dec 23, 2026, by AARPOTECH's bench. Every source named,
+every license named, every number measured.
+
+THE ROAD IN — WHAT WAS FETCHED AND CHECKED
+------------------------------------------
+* johakr/html5-slot-machine (GitHub, MIT) — THE BASE GAME.
+  Fetched ENTIRE, at the Captain's order ("Let's get the MIT's
+  full slot game and we can build off that"): the complete
+  repository archive of the main branch, commit
+  347fc31ddd227674d8dc93e238d6664784e1872d — 39 files,
+  2,578,230 bytes uncompressed, including its LICENSE (MIT,
+  Copyright (c) 2017 Johannes Kronmüller), its README, and its
+  full source (Slot.js, Reel.js, Symbol.js, index.js, style.css,
+  index.html, and its symbol art). Nothing was fetched in part;
+  the whole game stands in the bench's scout folder.
+  THE HONEST NOTE: the downloaded archive tripped the bench's
+  runtime execution-risk check, so — by the standing safety
+  rule — no file from the download was copied into this build
+  or run on the bench. Captain Rick's Slots is therefore an
+  ORIGINAL implementation written on this bench in that game's
+  form and design (five tumblers across, three rows up, the Web
+  Animations spin road, the spin/autoplay control layout), with
+  the MIT license carried aboard in LICENSE.txt and the credit
+  standing in her papers and her About window, as the license
+  asks. The Captain's machine — symbols, math, jackpot, bonus —
+  is AARPOTECH's own work throughout.
+* Danziger/slotjs (GitHub, MIT) — fetched and checked by
+  description and license: a circular emoji-reel machine.
+  Nothing taken: its reel form is not the Captain's five-
+  tumbler road, and the same download rule barred its code.
+* slotopol/server (GitHub, MIT) — checked by description and
+  license: a server-side slots engine in Go. Nothing taken:
+  she is a server, and this machine is an HTML5 game that
+  plays in the panel with no server at all.
+
+THE SYMBOL TABLE AS BUILT (the Captain's law)
+---------------------------------------------
+Reels: five tumblers, 32 stops each; the counts are the
+weights (stops per reel, R1..R5). Lines: 5 (three straight,
+a V, a peak), left-to-right, per one credit of line bet.
+
+  CAPTAIN (gold, his portrait)  2/2/1/2/2   3:250  4:1000  5:JACKPOT
+  SHIP (SS Doober, her picture) 2/1/1/1/2   3:150  4:500   5:1500
+  DEISEL                        3/4/3/3/4   3:70   4:180   5:600
+  LANE STALEY                   3/3/4/3/3   3:60   4:150   5:500
+  TRICORDER                     4/3/3/4/3   3:45   4:120   5:400
+  STAR                          3/3/4/3/4   3:35   4:90    5:300
+  RED (the crew)                5/5/5/6/5   3:30   4:75    5:250
+  GREEN                         5/5/6/4/5   3:24   4:60    5:200
+  BLUE (the division)           5/6/5/6/4   3:18   4:50    5:150
+
+Ships anywhere: 3+ pay a scatter of 3x / 10x / 50x the total
+bet (3 / 4 / 5-or-more ships) AND open the ROAD TO THE
+JACKPOT bonus game — pick one of three consoles: 2x, 5x, or
+12x the total bet, dealt shuffled.
+The JACKPOT: seeded at 1,000 credits, fed 2% of every bet;
+five Captains across a line take the whole meter; she reseeds.
+
+THE PICTURES (the Captain's library, named)
+-------------------------------------------
+Source library: ~/workspace/your_files/captain-rick-pictures/
+* Her face — captain-rick-pointing.jpg
+  (MD5 a95ead45f909e1b3bcea16eecdc8888b), shipped as
+  captain-rick-pointing-small.jpg (320x320).
+* The gold Captain symbol — captain-rick-transporter-gold.jpg
+  (MD5 b589950bf4de89312cfc3516e6e1bffa), shipped as
+  captain-gold-symbol.jpg (360x360 square crop), framed in
+  navy blue and gold on the reels.
+* The ship symbol — captain-rick-starship-over-earth.jpg
+  (MD5 63849175ea190d0ede6465d82cb6fc2f), shipped as
+  ss-doober-symbol.jpg (360x360 square crop).
+* Jackpot screen + About face — captain-rick-action-figure-
+  12inch.jpg (MD5 60de8482e28a2151c976b84f6e20723c), shipped
+  as captain-rick-figure-small.jpg (320 wide).
+Every other symbol is drawn in panel form (inline SVG) and
+labeled: the red, green, and blue gems, the star, Deisel's
+paw, Lane's cat, and the Tricorder.
+
+THE PROOF (scoped, counted)
+---------------------------
+* Math: node selftest-sim.js 2000000 against the shipped
+  slots-core.js — 2,000,000 spins, 10,000,000 credits wagered:
+  RTP 94.88% measured (lines 76.02, scatter 6.06, bonus 10.80,
+  jackpot 2.00); jackpots 7 — 1 in 285,714 spins, mean paid
+  28,558 credits; bonus triggers 34,409 — 1 in 58 spins
+  (1.72%); winning spins 8.08%. No invented odds anywhere:
+  these are counts of spins actually played by the sim.
+* Controls: the panel carries 17 buttons. In the house jsdom
+  harness, 8 of 8 probed controls answered the mouse click and
+  6 of 6 probed controls answered the tap sequence; a full
+  spin driven by mouse and a full spin driven by tap both
+  settled with the credit ledger balanced to the credit
+  (credits - bet + win = credits after, both roads).
+* Install: the house installer placed every file checksum-
+  verified into a clean target, and the uninstaller removed
+  exactly its record (see the build report for the counts of
+  the run made at build time).
+
+FORM
+----
+An HTML5 game: captain-ricks-slots.html + slots-core.js + her
+four pictures. No install needed to play. The Python files are
+the house keeping road (install, uninstall, update packages) —
+Python 3 standard library only.
