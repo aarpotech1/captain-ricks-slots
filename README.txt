@@ -97,3 +97,5 @@ Updates are free (the Captain's law: updates are given away),
 through the house update-package system in this folder.
 
 Captain Rick's Slots, by AARPOTECH
+
+A free cookie rides in every package from this house — the Captain's gift, an open invitation. It is offered, never forced: ACCEPT ALL COOKIES takes it, REJECT ALL COOKIES leaves it. See COOKIE-CONSENT.txt.
